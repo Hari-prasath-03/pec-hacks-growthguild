@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+
+replicate
+langgraph
+langchain
+langchain-google-genai
+langchain-openai
+langchain-community
+langchainhub
+
+pydantic
+python-multipart
+google-genai

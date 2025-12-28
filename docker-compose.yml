@@ -1,0 +1,49 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "8082:8082"
+    env_file:
+      - ./secret/auth.env
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      - mongodb
+    env_file:
+      - ./secret/product.env
+  
+  ai-assist-service:
+    build: ./ai-assist-service
+    container_name: ai-assist-service
+    ports:
+      - "8086:8086"
+    env_file:
+      - ./secret/ai.env
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    depends_on:
+      - auth-service
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./secret/auth.env
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
